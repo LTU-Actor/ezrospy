@@ -24,9 +24,8 @@
 import time  # noqa: F401
 
 import rclpy  # type: ignore  # noqa: F401
-from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
-
 from modules.ezros_robot import Schoolbus
+from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
 
 
 # Main Script ---------------------------------------------------------------------------------------------------------
@@ -34,10 +33,10 @@ def script():
     robot = Schoolbus()
     robot.print_title("Test Lane Keeping (Go Straight)")
     robot.drive_for(
-        speed=1.0,
+        speed=5.0,
         angle=robot.lane_center,
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.1},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.5},
     )
 
     robot.stop()

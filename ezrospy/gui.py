@@ -2,13 +2,12 @@
 import threading
 from pathlib import Path
 
+import modules.ezros_tools as ezros_tools
 import rclpy  # type: ignore
 from nicegui import Client, app, ui, ui_run
 from nicegui.events import KeyEventArguments
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node  # type: ignore
-
-import modules.ezros_tools as ezros_tools
 
 # End of Imports ------------------------------------------------------------------------------------------------------
 
@@ -17,7 +16,7 @@ import modules.ezros_tools as ezros_tools
 ip_address = ezros_tools.get_local_ip()
 rosboard_port = 8888
 # rosboard_url = f"http://{ip_address}:{rosboard_port}/"
-rosboard_url = f"http://192.168.0.3:{rosboard_port}/"
+rosboard_url = f"http://192.168.0.22:{rosboard_port}/"
 
 # Script Player Setup -------------------------------------------------------------------------------------------------
 scripts_directory = ezros_tools.package_path("ezrospy") + "/scripts/"

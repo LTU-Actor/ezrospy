@@ -40,7 +40,7 @@ def script():
     end_waypoint = robot.waypoints[-1]
 
     robot.drive_for(
-        speed=1.0,
+        speed=3.0,
         angle=robot.follow_waypoints,
         angle_kwargs={"radius": 1.5},
         end_function=robot.waypoint_in_range,
@@ -48,13 +48,13 @@ def script():
         # duration=10,
     )
 
-    robot.drive_for(speed=1.0, duration=1.75)
+    # robot.drive_for(speed=1.0, duration=1.75)
 
     robot.stop(duration=1.0)
 
     robot.drive_mode(mode="heading")
 
-    robot.drive_for(speed=0.75, angle=-1.57, duration=4.0)
+    robot.drive_for(speed=1.0, angle=-1.4, duration=4.5)
 
     robot.stop()
 

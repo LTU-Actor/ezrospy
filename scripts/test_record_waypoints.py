@@ -33,8 +33,8 @@ from modules.ezros_tools import YAMLReader
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-RECORD_DURATION = 1
-WAYPOINT_YAML_PATH = "/home/dev/waypoints/main_pedestrian.yaml"
+RECORD_DURATION = 20
+WAYPOINT_YAML_PATH = "/home/dev/waypoints/new.yaml"
 
 
 # Main Script ---------------------------------------------------------------------------------------------------------

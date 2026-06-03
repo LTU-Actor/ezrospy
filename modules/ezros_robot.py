@@ -10,9 +10,9 @@ from copy import deepcopy
 from math import asin, atan2, cos, degrees, radians, sin, sqrt
 
 import rclpy  # type: ignore  # noqa: F401
-from std_msgs.msg import String
-
+from geometry_msgs.msg import Twist  # ROS Message Type
 from modules.ezros_tools import EzRosNode, package_path
+from std_msgs.msg import String
 
 # End of Imports ------------------------------------------------------------------------------------------------------
 
@@ -58,7 +58,7 @@ class EzRobot(EzRosNode):
         if callable(angle):  # Use function-based angle control
             angle = angle(**angle_kwargs)
 
-        from geometry_msgs.msg import Twist  # ROS Message Type
+        # from geometry_msgs.msg import Twist  # ROS Message Type
 
         msg = Twist()  # Create message and publish
         msg.linear.x = float(speed)
@@ -80,7 +80,7 @@ class EzRobot(EzRosNode):
         Offers some built-in end functions: speed interpolated distance and time duration\n"""
 
         distance_traveled = 0.0  # meters
-        rate = self.create_rate(50)  # 50Hz
+        rate = self.create_rate(200)  # 50Hz
 
         if speed_distance is not None:  # Use speed-interpolated distance calculations
             self.print_highlights(f"Driving for {round(speed_distance, 2)}meters...")
@@ -285,13 +285,15 @@ class Schoolbus(EzRobot):
         """Updates current GPS latitude and longitude (decimal degrees) using subscribed NavSatFix message"""
 
         latitude = self.msg_gps.latitude
+        # print(f"LAT: {latitude}")
         longitude = self.msg_gps.longitude
+        # print(f"LON: {longitude}")
         self.waypoint.update(latitude, longitude)  # Update self waypoint
         # self.heading = (((self.msg_imu.orientation.z * -180) + 180) + 330) % 360  # Heading from IMU in degrees
         # -1 to 1 > 180 to -180 > 0 to 360 > offset to North
 
         # RelPosNED heading
-        self.heading = self.msg_navrelposned.rel_pos_heading * 1e-5
+        self.heading = self.msg_navrelposned.rel_pos_heading * 1e-5 #  # Heading from RelPosNED in degrees
 
     def lane_center(self, gain: float = 1.0):
         return self.msg_blob_cmd.angular.z * gain * -10.0
@@ -435,10 +437,10 @@ class Schoolbus(EzRobot):
         while self.msg_drive_mode.data != mode:
             self.pub_drive_mode.publish(msg)
             self.stop()
-            time.sleep(0.1)
+            time.sleep(0.01)
 
-        for i in range(1000):
-            self.stop()
+        # for i in range(1000):
+        #     self.stop()
 
     def detect_pothole(self, size: float = 5.0):
         # print(self.msg_pothole.data)
@@ -447,14 +449,20 @@ class Schoolbus(EzRobot):
             return True
         return False
 
-    def lane_change_left(self, heading: bool = False):
+    def lane_change_left(self, heading: bool = True, ramp_duration: float = 0.0, straight_duration: float = 0.0):
         if heading:
-            self.stop(duration=1.5)
-            self.drive_mode(mode="heading")
-            self.drive_for(speed=0.1, angle=1.0, duration=1.0)
-            self.drive_for(speed=0.75, angle=1.0, duration=6.5)
+            self.drive_mode(mode = "heading")
+            angle = 0
+            for i in range(10):
+                self.drive_for(speed=1.0, angle = angle, duration = ramp_duration)
+                angle += 0.05
+                
+            self.drive_for(speed = 1.0, angle = 1.0, duration = straight_duration)
+            
+            for i in range(10):
+                self.drive_for(speed=1.0, angle = angle, duration = ramp_duration)
+                angle -= 0.05
             self.drive_mode()
-            self.stop(duration=1.0)
         else:
             self.stop(duration=1.0)
             self.drive_for(speed=0.0, angle=0.75, duration=2.0)
@@ -466,14 +474,20 @@ class Schoolbus(EzRobot):
             self.drive_for(speed=1.0, angle=-0.75, duration=1.5)
             self.stop(duration=2.0)
 
-    def lane_change_right(self, heading: bool = False):
+    def lane_change_right(self, heading: bool = True, ramp_duration: float = 0.0, straight_duration: float = 0.0):
         if heading:
-            self.stop(duration=1.5)
-            self.drive_mode(mode="heading")
-            self.drive_for(speed=0.1, angle=-1.0, duration=1.0)
-            self.drive_for(speed=0.75, angle=-1.0, duration=6.5)
+            self.drive_mode(mode = "heading")
+            angle = 0
+            for i in range(10):
+                self.drive_for(speed=1.0, angle = angle, duration = ramp_duration)
+                angle -= 0.05
+                
+            self.drive_for(speed = 1.0, angle = -1.0, duration = straight_duration)
+            
+            for i in range(10):
+                self.drive_for(speed=1.0, angle = angle, duration = ramp_duration)
+                angle += 0.05
             self.drive_mode()
-            self.stop(duration=1.0)
         else:
             self.stop(duration=1.0)
             self.drive_for(speed=0.0, angle=-0.75, duration=2.0)
@@ -502,9 +516,10 @@ class Schoolbus(EzRobot):
     def check_fake_sign(
         self,
         goal_waypoint: "Waypoint" = None,
-        zone: str = "frontleft",
+        zone: str = "frontright",
         min_dist: float = 0.0,
         max_dist: float = 5.0,
+        required_hits = 500.0,
     ) -> bool:
         """Returns True if object is in zone, False otherwise"""
 
@@ -515,8 +530,16 @@ class Schoolbus(EzRobot):
 
         self.yolo_look_for("stop")
 
+        # if not self.found_sign:
+        #     self.found_sign = self.yolo_count > 0
+
         if not self.found_sign:
-            self.found_sign = self.yolo_count > 0
+            if self.yolo_count > 0:
+                self.sign_streak += 1
+                self.print_highlights(f"Fake sign detection streak: {self.sign_streak}/{required_hits}")
+            else:
+                self.sign_streak = 0
+            self.found_sign = self.sign_streak >= required_hits
 
         if self.found_sign and within_zone:
             return True

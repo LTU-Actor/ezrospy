@@ -35,15 +35,15 @@ def script():
     robot.print_title("Static pedestrian")
 
     # Follow turn waypoints
-    # WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole.yaml"
-    # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
+    WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole.yaml"
+    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
     # end_waypoint = robot.waypoints[-1]
 
     robot.drive_for(
         speed=1.0,
-        angle=robot.lane_center,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.2},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.7},
         # duration=10,
     )
 

@@ -2,9 +2,8 @@
 import time  # noqa: F401
 
 import rclpy  # type: ignore  # noqa: F401
-from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
-
 from modules.ezros_robot import HeadingEstimator, Schoolbus
+from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
 
 # End of Imports ------------------------------------------------------------------------------------------------------
 

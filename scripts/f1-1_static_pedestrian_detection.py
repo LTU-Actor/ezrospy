@@ -2,9 +2,8 @@
 import time  # noqa: F401
 
 import rclpy  # type: ignore  # noqa: F401
-from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
-
 from modules.ezros_robot import HeadingEstimator, Schoolbus
+from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
 
 # End of Imports ------------------------------------------------------------------------------------------------------
 
@@ -38,7 +37,9 @@ def script():
     robot = Schoolbus(verbose=True)
     robot.print_title("Static Pedestrian Detection")
     
-    robot.yolo_look_for("person")
+    for _ in range(100):
+        robot.yolo_look_for("person")
+        time.sleep(1)
     robot.print_title("Test Completed")
 
 

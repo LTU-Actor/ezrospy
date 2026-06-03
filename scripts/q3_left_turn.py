@@ -28,9 +28,8 @@
 import time  # noqa: F401
 
 import rclpy  # type: ignore  # noqa: F401
-from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
-
 from modules.ezros_robot import Schoolbus
+from rclpy.executors import ExternalShutdownException  # type: ignore  # noqa: F401
 
 
 # Main Script ---------------------------------------------------------------------------------------------------------
@@ -38,24 +37,45 @@ def script():
     robot = Schoolbus()
     robot.print_title("Test Left Turn")
 
-    # Follow turn waypoints
-    WAYPOINT_YAML_PATH = "/home/dev/waypoints/SE_FS_left_turn.yaml"
-    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
-    end_waypoint = robot.waypoints[-1]
+    # # Follow turn waypoints
+    # WAYPOINT_YAML_PATH = "/home/dev/waypoints/SE_FS_left_turn.yaml"
+    # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
+    # end_waypoint = robot.waypoints[-1]
 
+    # robot.drive_for(
+    #     speed=1.0,
+    #     angle=robot.follow_waypoints,
+    #     angle_kwargs={"radius": 1.5},
+    #     end_function=robot.waypoint_in_range,
+    #     end_function_kwargs={"goal_waypoint": end_waypoint, "radius": 1.5},
+    #     # duration=10,
+    # )
+
+    # Move Forward
     robot.drive_for(
-        speed=1.0,
-        angle=robot.follow_waypoints,
-        angle_kwargs={"radius": 1.5},
-        end_function=robot.waypoint_in_range,
-        end_function_kwargs={"goal_waypoint": end_waypoint, "radius": 1.5},
-        # duration=10,
+        speed=3.0,
+        angle=0.0,
+        duration=3.8,
+    )
+
+    # Turn Left
+    robot.drive_for(
+        speed=3.0,
+        angle=0.35,
+        duration=3.0,
+    )
+    
+        # Move Forward
+    robot.drive_for(
+        speed=3.0,
+        angle=0.0,
+        duration=4.0,
     )
 
     # Follow Lane to Barrel
     robot.drive_for(
-        speed=1.0,
-        angle=0.05,
+        speed=5.0,
+        angle= robot.lane_center,
         end_function=robot.object_in_zone,
         end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.1},
     )

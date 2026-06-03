@@ -33,11 +33,17 @@ from modules.ezros_robot import Schoolbus
 def script():
     robot = Schoolbus()
     robot.print_title("Curved Road")
+    
+    # Follow turn waypoints
+    WAYPOINT_YAML_PATH = "/home/dev/waypoints/S_FW_RightLane.yaml"
+    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
+    # end_waypoint = robot.waypoints[-1]
+    
     robot.drive_for(
-        speed=1.0,
-        angle=robot.lane_center,
+        speed=2.0,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.1},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.8},
     )
 
     robot.stop()

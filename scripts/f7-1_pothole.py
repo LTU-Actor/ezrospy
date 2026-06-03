@@ -48,7 +48,7 @@ def script():
         # duration=10,
     )
 
-    robot.lane_change_left()
+    robot.lane_change_left(ramp_duration = 0.1, straight_duration = 3.5)
 
     WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole_barrel.yaml"
     robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
@@ -58,7 +58,7 @@ def script():
         angle=robot.follow_waypoints,
         angle_kwargs={"radius": 1.5},
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.3},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.2},
     )
 
     robot.stop_rotate()

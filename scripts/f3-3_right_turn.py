@@ -38,21 +38,21 @@ def script():
     robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
 
     robot.drive_for(
-        speed=0.7,
+        speed=1.0,
         angle=robot.follow_waypoints,
         angle_kwargs={"radius": 1.5},
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "frontright", "min_dist": 0, "max_dist": 5.0},
+        end_function_kwargs={"zone": "frontright", "min_dist": 0, "max_dist": 3.2},
     )
 
     robot.stop(duration=5.0)
 
     robot.drive_for(
-        speed=1.3,
+        speed=1.5,
         angle=robot.follow_waypoints,
         angle_kwargs={"radius": 1.5},
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.0},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 1.8},
     )
 
     robot.stop(duration=5.0)

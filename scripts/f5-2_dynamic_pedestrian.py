@@ -38,12 +38,15 @@ def script():
     # WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole.yaml"
     # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
     # end_waypoint = robot.waypoints[-1]
+    
+    WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole_barrel.yaml"
+    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
 
     robot.drive_for(
-        speed=1.0,
-        angle=robot.lane_center,
+        speed=1.5,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
-        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 8.0},
+        end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 3.8},
         # duration=10,
     )
     
@@ -54,20 +57,20 @@ def script():
         duration_kwargs={"zone": "front", "min_dist": 0, "max_dist": 8.0},
     )
 
-    robot.drive_for(
-        speed=1.0,
-        angle=robot.lane_center,
-        # end_function=robot.object_in_zone,
-        # end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 7.0},
-        duration=10,
-    )
+    # robot.drive_for(
+    #     speed=1.0,
+    #     angle=robot.lane_center,
+    #     # end_function=robot.object_in_zone,
+    #     # end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 7.0},
+    #     duration=10,
+    # )
 
     # WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole_barrel.yaml"
     # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
 
     robot.drive_for(
-        speed=1.0,
-        angle=robot.lane_center,
+        speed=1.5,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
         end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.2},
         # duration=10,

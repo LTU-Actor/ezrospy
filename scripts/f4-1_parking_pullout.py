@@ -63,7 +63,7 @@ def script():
     robot.drive_mode()
 
     robot.drive_for(
-        speed=1.0,
+        speed=1.5,
         angle=0.05,
         end_function=robot.object_in_zone,
         end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.1},

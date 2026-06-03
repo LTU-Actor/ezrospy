@@ -35,34 +35,34 @@ def script():
     robot.print_title("Barrel Lane Change")
 
     # Follow turn waypoints
-    # WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole.yaml"
-    # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
+    WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole.yaml"
+    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
     # end_waypoint = robot.waypoints[-1]
 
     robot.drive_for(
         speed=1.0,
-        angle=robot.lane_center,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
         end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 7.0},
         # duration=10,
     )
 
-    robot.lane_change_left()
+    robot.lane_change_left(ramp_duration = 0.1, straight_duration = 3.5)
     
+    # robot.drive_for(
+    #     speed=1.0,
+    #     angle=robot.lane_center,
+    #     # end_function=robot.object_in_zone,
+    #     # end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 7.0},
+    #     duration=10,
+    # )
+
+    WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole_barrel.yaml"
+    robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
+
     robot.drive_for(
         speed=1.0,
-        angle=robot.lane_center,
-        # end_function=robot.object_in_zone,
-        # end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 7.0},
-        duration=10,
-    )
-
-    # WAYPOINT_YAML_PATH = "/home/dev/waypoints/pothole_barrel.yaml"
-    # robot.waypoints = robot.read_waypoints(WAYPOINT_YAML_PATH)
-
-    robot.drive_for(
-        speed=1.0,
-        angle=robot.lane_center,
+        angle=robot.follow_waypoints,
         end_function=robot.object_in_zone,
         end_function_kwargs={"zone": "front", "min_dist": 0, "max_dist": 2.2},
         # duration=10,
@@ -74,7 +74,7 @@ def script():
 
     time.sleep(10)
     robot.destroy_node()  # DESTROY EVERYTHING!!!!!
-
+    
 
 # Main Executer (No need to change) -----------------------------------------------------------------------------------
 def main(args=None):  # <<< ROS entry point
